@@ -1,0 +1,25 @@
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "github.com"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "google.com"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "github.com"
+}
