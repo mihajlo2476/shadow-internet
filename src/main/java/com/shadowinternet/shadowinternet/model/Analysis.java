@@ -1,20 +1,27 @@
 package com.shadowinternet.shadowinternet.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Analysis {
     private Long id;
     private String domain;
-    private String status;
+    private AnalysisStatus status;
     private int dependencies;
     private LocalDate analyzedAt;
+    private List<String> ipAddresses;
+    private List<String> nameServers;
+    private List<String> errors;
 
-    public Analysis(Long id, String domain, String status, int dependencies, LocalDate analyzedAt) {
+    public Analysis(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, List<String> ipAddresses, List<String> nameServers, List<String> errors) {
         this.id = id;
         this.domain = domain;
         this.status = status;
         this.dependencies = dependencies;
         this.analyzedAt = analyzedAt;
+        this.ipAddresses = ipAddresses;
+        this.nameServers = nameServers;
+        this.errors = errors;
     }
 
     public Long getId() {
@@ -25,7 +32,7 @@ public class Analysis {
         return domain;
     }
 
-    public String getStatus() {
+    public AnalysisStatus getStatus() {
         return status;
     }
 
@@ -37,11 +44,23 @@ public class Analysis {
         return analyzedAt;
     }
 
-    public void setStatus(String status) {
+    public List<String> getNameServers() {
+        return nameServers;
+    }
+
+    public List<String> getErrors() {
+        return errors;
+    }
+
+    public void setStatus(AnalysisStatus status) {
         this.status = status;
     }
 
     public void setDependencies(int dependencies) {
         this.dependencies = dependencies;
+    }
+
+    public List<String> getIpAddresses() {
+        return ipAddresses;
     }
 }
