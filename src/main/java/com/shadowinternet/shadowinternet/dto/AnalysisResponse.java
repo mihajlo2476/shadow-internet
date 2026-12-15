@@ -1,5 +1,6 @@
 package com.shadowinternet.shadowinternet.dto;
 
+import com.shadowinternet.shadowinternet.http.HttpResult;
 import com.shadowinternet.shadowinternet.model.AnalysisStatus;
 
 import java.time.LocalDate;
@@ -15,7 +16,9 @@ public class AnalysisResponse {
     private List<String> nameServers;
     private List<String> errors;
 
-    public AnalysisResponse(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, List<String> ipAddresses, List<String> nameServers, List<String> errors) {
+    private HttpResult httpResult;
+
+    public AnalysisResponse(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, List<String> ipAddresses, List<String> nameServers, List<String> errors, HttpResult httpResult) {
         this.id = id;
         this.domain = domain;
         this.status = status;
@@ -24,6 +27,7 @@ public class AnalysisResponse {
         this.ipAddresses = ipAddresses;
         this.nameServers = nameServers;
         this.errors = errors;
+        this.httpResult = httpResult;
     }
 
     public Long getId() {
@@ -56,5 +60,9 @@ public class AnalysisResponse {
 
     public List<String> getErrors() {
         return errors;
+    }
+
+    public HttpResult getHttpResult() {
+        return httpResult;
     }
 }

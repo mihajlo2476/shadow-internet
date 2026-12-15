@@ -11,7 +11,7 @@ POST http://localhost:8080/api/analyses
 Content-Type: application/json
 
 {
-"domain": "this-domain-definitely-does-not-exist-123456789.com"
+  "domain": "ledigips.rs"
 }
 
 ###
@@ -20,5 +20,32 @@ POST http://localhost:8080/api/analyses
 Content-Type: application/json
 
 {
-  "domain": "ledigips.rs"
+  "domain": "this-site-probably-i-mean-surely-doesnt-exist.com"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "https://www.matf.bg.ac.rs/"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "https://www.war.gov/"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "example.net"
 }
