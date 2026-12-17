@@ -6,7 +6,9 @@ import org.xbill.DNS.TextParseException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class JavaDnsResolver implements DnsResolver {
@@ -34,6 +36,7 @@ public class JavaDnsResolver implements DnsResolver {
             errors.add("NS resolution failed: " + e.getMessage());
         }
 
-        return new DnsResult(domain,addresses,nameServers,errors);
+        List<String> ipAddresses = Arrays.stream(addresses).map(InetAddress::getHostAddress).toList();
+        return new DnsResult(domain,ipAddresses,nameServers,errors);
     }
 }
