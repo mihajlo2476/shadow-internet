@@ -113,13 +113,14 @@ public class JavaProviderDetector implements ProviderDetector {
     }
 
     private void addProviderIfAbsent(List<DetectedProvider> detectedProviders, DetectedProvider newProvider) {
-        boolean alreadyExists = detectedProviders.stream()
-                .anyMatch(provider ->
-                        provider.getName().equalsIgnoreCase(newProvider.getName()) &&
-                                provider.getCategory() == newProvider.getCategory()
-                );
+        DetectedProvider existingProvider = detectedProviders.stream().filter(provider ->
+                provider.getName().equalsIgnoreCase(newProvider.getName()) && provider.getCategory() == newProvider.getCategory())
+                .findFirst().orElse(null);
 
-        if (!alreadyExists) {
+        if (existingProvider != null) {
+            newProvider.getEvidence().forEach(existingProvider::addEvidence);
+            existingProvider.updateConfidence(newProvider.getConfidence());
+        }else{
             detectedProviders.add(newProvider);
         }
     }
