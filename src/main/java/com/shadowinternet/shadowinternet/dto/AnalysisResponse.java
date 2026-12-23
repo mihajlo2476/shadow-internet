@@ -10,16 +10,16 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class AnalysisResponse {
-    private Long id;
-    private String domain;
-    private AnalysisStatus status;
-    private int dependencies;
-    private LocalDate analyzedAt;
+    private final Long id;
+    private final String domain;
+    private final AnalysisStatus status;
+    private final int dependencies;
+    private final LocalDate analyzedAt;
 
-    private DnsResult dnsResult;
-    private HttpResult httpResult;
-    private TlsResult tlsResult;
-    private List<DetectedProvider> detectedProviders;
+    private final DnsResult dnsResult;
+    private final HttpResult httpResult;
+    private final TlsResult tlsResult;
+    private final List<DetectedProvider> detectedProviders;
 
     public AnalysisResponse(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, DnsResult dnsResult, HttpResult httpResult, TlsResult tlsResult, List<DetectedProvider> detectedProviders) {
         this.id = id;

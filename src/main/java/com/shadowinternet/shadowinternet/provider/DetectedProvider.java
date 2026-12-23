@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DetectedProvider {
-    private String name;
-    private ProviderCategory category;
-    private List<String> evidence;
+    private final String name;
+    private final ProviderCategory category;
+    private final List<String> evidence;
     private double confidence;
 
     public DetectedProvider(String name, ProviderCategory category, String evidence, double confidence) {

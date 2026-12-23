@@ -4,17 +4,17 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class TlsResult {
-    private String domain;
-    private int port;
-    private String protocol;
-    private String cipherSuite;
-    private String issuer;
+    private final String domain;
+    private final int port;
+    private final String protocol;
+    private final String cipherSuite;
+    private final String issuer;
 
-    private String subject;
-    private LocalDate validFrom;
-    private LocalDate validUntil;
-    private List<String> subjectAlternativeNames;
-    private List<String> errors;
+    private final String subject;
+    private final LocalDate validFrom;
+    private final LocalDate validUntil;
+    private final List<String> subjectAlternativeNames;
+    private final List<String> errors;
 
     public TlsResult(String domain, int port, String protocol, String cipherSuite, String issuer, String subject, LocalDate validFrom, LocalDate validUntil, List<String> subjectAlternativeNames, List<String> errors) {
         this.domain = domain;

@@ -3,10 +3,10 @@ package com.shadowinternet.shadowinternet.dns;
 import java.util.List;
 
 public class DnsResult {
-    private String domain;
-    private List<String> addresses;
-    private List<String> nameServers;
-    private List<String> errors;
+    private final String domain;
+    private final List<String> addresses;
+    private final List<String> nameServers;
+    private final List<String> errors;
 
     public DnsResult(String domain, List<String> addresses, List<String> nameServers, List<String> errors) {
         this.domain = domain;

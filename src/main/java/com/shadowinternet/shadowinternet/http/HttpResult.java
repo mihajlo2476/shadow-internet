@@ -4,12 +4,12 @@ import java.util.List;
 import java.util.Map;
 
 public class HttpResult {
-    private String url;
-    private int statusCode;
-    private Map<String, List<String>> headers;
-    private long responseTimeMs;
-    private String finalUrl;
-    private List<String> errors;
+    private final String url;
+    private final int statusCode;
+    private final Map<String, List<String>> headers;
+    private final long responseTimeMs;
+    private final String finalUrl;
+    private final List<String> errors;
 
     public HttpResult(String url, int statusCode, Map<String, List<String>> headers, long responseTimeMs, String finalUrl, List<String> errors) {
         this.url = url;
