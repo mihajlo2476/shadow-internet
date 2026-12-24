@@ -38,7 +38,7 @@ POST http://localhost:8080/api/analyses
 Content-Type: application/json
 
 {
-  "domain": "https://www.war.gov/"
+  "domain": "https://veranda.co.rs/"
 }
 
 ###
@@ -47,5 +47,14 @@ POST http://localhost:8080/api/analyses
 Content-Type: application/json
 
 {
-  "domain": "example.net"
+  "domain": "https://gigatron.rs/"
+}
+
+###
+
+POST http://localhost:8080/api/analyses
+Content-Type: application/json
+
+{
+  "domain": "https://banovicstrahinja.edu.rs/"
 }

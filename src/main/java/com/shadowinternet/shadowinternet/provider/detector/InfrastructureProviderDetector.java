@@ -2,28 +2,20 @@ package com.shadowinternet.shadowinternet.provider.detector;
 
 import com.shadowinternet.shadowinternet.ip.IpAsnResult;
 import com.shadowinternet.shadowinternet.provider.DetectedProvider;
-import com.shadowinternet.shadowinternet.provider.ProviderCategory;
+import com.shadowinternet.shadowinternet.provider.ProviderCatalog;
+import com.shadowinternet.shadowinternet.provider.ProviderInfo;
 import org.springframework.stereotype.Component;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
 
 @Component
 public class InfrastructureProviderDetector extends AbstractTechnologyDetector implements TechnologyDetector{
+    private final ProviderCatalog providerCatalog;
 
-    private static final Map<String, ProviderInfo> PROVIDERS = Map.ofEntries(
-            Map.entry("AS16509", new ProviderInfo("Amazon Web Services", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS14618", new ProviderInfo("Amazon Web Services", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS15169", new ProviderInfo("Google Cloud", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS8075", new ProviderInfo("Microsoft Azure", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS31898", new ProviderInfo("Oracle Cloud", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS24940", new ProviderInfo("Hetzner", ProviderCategory.HOSTING_PROVIDER, 0.99)),
-            Map.entry("AS16276", new ProviderInfo("OVHcloud", ProviderCategory.HOSTING_PROVIDER, 0.99)),
-            Map.entry("AS14061", new ProviderInfo("DigitalOcean", ProviderCategory.HOSTING_PROVIDER, 0.99)),
-            Map.entry("AS63949", new ProviderInfo("Akamai Connected Cloud", ProviderCategory.CLOUD_PROVIDER, 0.99)),
-            Map.entry("AS20473", new ProviderInfo("Vultr", ProviderCategory.HOSTING_PROVIDER, 0.99))
-    );
+    public InfrastructureProviderDetector(ProviderCatalog providerCatalog) {
+        this.providerCatalog = providerCatalog;
+    }
 
     @Override
     public List<DetectedProvider> detect(DetectionContext context) {
@@ -34,7 +26,7 @@ public class InfrastructureProviderDetector extends AbstractTechnologyDetector i
                 continue;
             }
 
-            ProviderInfo providerInfo = PROVIDERS.get(result.getAsn());
+            ProviderInfo providerInfo = providerCatalog.findByIdentifier("ASN", result.getAsn());
 
             if(providerInfo == null){
                 continue;
@@ -48,6 +40,5 @@ public class InfrastructureProviderDetector extends AbstractTechnologyDetector i
         return detectedProviders;
     }
 
-    private record ProviderInfo(String name, ProviderCategory category, double confidence) {
     }
-}
+
