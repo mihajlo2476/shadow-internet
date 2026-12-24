@@ -20,7 +20,7 @@ POST http://localhost:8080/api/analyses
 Content-Type: application/json
 
 {
-  "domain": "this-site-probably-i-mean-surely-doesnt-exist.com"
+  "domain": "aws.amazon.com"
 }
 
 ###

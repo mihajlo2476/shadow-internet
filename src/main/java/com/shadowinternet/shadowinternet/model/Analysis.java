@@ -2,6 +2,7 @@ package com.shadowinternet.shadowinternet.model;
 
 import com.shadowinternet.shadowinternet.dns.DnsResult;
 import com.shadowinternet.shadowinternet.http.HttpResult;
+import com.shadowinternet.shadowinternet.ip.IpAsnResult;
 import com.shadowinternet.shadowinternet.provider.DetectedProvider;
 import com.shadowinternet.shadowinternet.tls.TlsResult;
 
@@ -20,7 +21,9 @@ public class Analysis {
     private final TlsResult tlsResult;
     private final List<DetectedProvider> detectedProviders;
 
-    public Analysis(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, DnsResult dnsResult ,HttpResult httpResult, TlsResult tlsResult, List<DetectedProvider> detectedProviders) {
+    private final List<IpAsnResult> ipAsnResults;
+
+    public Analysis(Long id, String domain, AnalysisStatus status, int dependencies, LocalDate analyzedAt, DnsResult dnsResult , HttpResult httpResult, TlsResult tlsResult, List<DetectedProvider> detectedProviders, List<IpAsnResult> ipAsnResults) {
         this.id = id;
         this.domain = domain;
         this.status = status;
@@ -30,6 +33,7 @@ public class Analysis {
         this.httpResult = httpResult;
         this.tlsResult = tlsResult;
         this.detectedProviders = detectedProviders;
+        this.ipAsnResults = ipAsnResults;
     }
 
     public Long getId() {
@@ -66,6 +70,10 @@ public class Analysis {
 
     public List<DetectedProvider> getDetectedProviders() {
         return detectedProviders;
+    }
+
+    public List<IpAsnResult> getIpAsnResults() {
+        return ipAsnResults;
     }
 
     public void setStatus(AnalysisStatus status) {

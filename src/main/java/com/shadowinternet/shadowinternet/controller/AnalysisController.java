@@ -31,4 +31,5 @@ public class AnalysisController {
     public AnalysisResponse createAnalysis(@Valid @RequestBody AnalysisRequest request) {
         return analysisService.createAnalysis(request.getDomain());
     }
+
 }
