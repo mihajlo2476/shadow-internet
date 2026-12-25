@@ -39,4 +39,29 @@ public class ProviderCatalog {
     public ProviderInfo findByIdentifier(String identifierType, String identifier) {
         return providers.get(identifierType + ":" + identifier);
     }
+
+    public ProviderInfo findBySuffix(String identifierType, String suffix) {
+        return providers.values().stream().filter(provider -> provider.identifierType().equals(identifierType)).
+                filter(provider -> suffix.endsWith(provider.identifier())).findFirst().orElse(null);
+    }
+
+    public ProviderInfo findByIdentifierContaining(String identifierType, String identifier) {
+        return providers.values().stream().filter(provider -> provider.identifierType().equals(identifierType)).
+                filter(provider -> identifier.contains(provider.identifier())).
+                findFirst().orElse(null);
+    }
+
+    public ProviderInfo findByIdentifierTypeAndIdentifier(String identifierType, String identifier) {
+        return providers.values().stream().filter(provider -> provider.identifierType().equals(identifierType)).
+                filter(provider -> provider.identifier().equalsIgnoreCase(identifier)).findFirst().orElse(null);
+    }
+
+    public List<ProviderInfo> findAllByIdentifierType(String identifierType) {
+        return providers.values().stream().filter(provider -> provider.identifierType().equals(identifierType)).toList();
+    }
+
+    public List<ProviderInfo> findAllByIdentifierTypeAndCategory(String identifierType, ProviderCategory category) {
+        return providers.values().stream().filter(provider -> provider.identifierType().equals(identifierType)).
+                filter(provider -> provider.category() == category).toList();
+    }
 }

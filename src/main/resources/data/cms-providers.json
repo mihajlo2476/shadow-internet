@@ -1,0 +1,17 @@
+[
+  {"name": "WordPress", "category": "CMS", "identifierType": "HTTP_LINK_HEADER", "identifier": "wp-json", "confidence": 0.95},
+  {"name": "WordPress", "category": "CMS", "identifierType": "HTML_META", "identifier": "WordPress", "confidence": 0.95},
+  {"name": "Drupal", "category": "CMS", "identifierType": "HTML_META", "identifier": "Drupal", "confidence": 0.95},
+  {"name": "Joomla", "category": "CMS", "identifierType": "HTML_META", "identifier": "Joomla!", "confidence": 0.95},
+  {"name": "TYPO3", "category": "CMS", "identifierType": "HTML_META", "identifier": "TYPO3", "confidence": 0.95},
+  {"name": "Ghost", "category": "CMS", "identifierType": "HTML_META", "identifier": "Ghost", "confidence": 0.95},
+  {"name": "PrestaShop", "category": "CMS", "identifierType": "HTML_META", "identifier": "PrestaShop", "confidence": 0.95},
+  {"name": "Magento", "category": "CMS", "identifierType": "HTML_META", "identifier": "Magento", "confidence": 0.95},
+  {"name": "Shopify", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "cdn.shopify.com", "confidence": 0.90},
+  {"name": "Wix", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "wixstatic.com", "confidence": 0.90},
+  {"name": "Squarespace", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "static.squarespace.com", "confidence": 0.90},
+  {"name": "Webflow", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "webflow.js", "confidence": 0.90},
+  {"name": "Contentful", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "ctfassets.net", "confidence": 0.90},
+  {"name": "Strapi", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "strapi", "confidence": 0.85},
+  {"name": "Contentstack", "category": "CMS", "identifierType": "HTML_CONTENT", "identifier": "contentstack", "confidence": 0.85}
+]

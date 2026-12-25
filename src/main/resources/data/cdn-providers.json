@@ -1,0 +1,13 @@
+[
+  {"name": "Cloudflare", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "CF-Ray", "confidence": 0.99},
+  {"name": "Cloudflare", "category": "CDN", "identifierType": "HTTP_SERVER_HEADER", "identifier": "cloudflare", "confidence": 0.95},
+  {"name": "Amazon CloudFront", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "X-Amz-Cf-Id", "confidence": 0.99},
+  {"name": "Amazon CloudFront", "category": "CDN", "identifierType": "HTTP_VIA_HEADER", "identifier": "cloudfront", "confidence": 0.95},
+  {"name": "Fastly", "category": "CDN", "identifierType": "HTTP_SERVED_BY_HEADER", "identifier": "fastly", "confidence": 0.90},
+  {"name": "Akamai", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "Akamai-GRN", "confidence": 0.99},
+  {"name": "Bunny CDN", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "CDN-PullZone", "confidence": 0.95},
+  {"name": "KeyCDN", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "X-Powered-By-KeyCDN", "confidence": 0.95},
+  {"name": "Gcore", "category": "CDN", "identifierType": "HTTP_SERVER_HEADER", "identifier": "gcore", "confidence": 0.95},
+  {"name": "Imperva", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "X-Iinfo", "confidence": 0.95},
+  {"name": "Sucuri", "category": "CDN", "identifierType": "HTTP_HEADER_NAME", "identifier": "X-Sucuri-ID", "confidence": 0.95}
+]

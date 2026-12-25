@@ -2,7 +2,8 @@ package com.shadowinternet.shadowinternet.provider.detector;
 
 import com.shadowinternet.shadowinternet.http.HttpResult;
 import com.shadowinternet.shadowinternet.provider.DetectedProvider;
-import com.shadowinternet.shadowinternet.provider.ProviderCategory;
+import com.shadowinternet.shadowinternet.provider.ProviderCatalog;
+import com.shadowinternet.shadowinternet.provider.ProviderInfo;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -10,6 +11,13 @@ import java.util.List;
 
 @Component
 public class WebServerDetector extends AbstractTechnologyDetector implements TechnologyDetector{
+
+    private final ProviderCatalog providerCatalog;
+
+    public WebServerDetector(ProviderCatalog providerCatalog) {
+        this.providerCatalog = providerCatalog;
+    }
+
     @Override
     public List<DetectedProvider> detect(DetectionContext context) {
         List<DetectedProvider> detectedProviders = new ArrayList<>();
@@ -18,31 +26,15 @@ public class WebServerDetector extends AbstractTechnologyDetector implements Tec
 
         String serverHeader = getHeader(httpResult, "Server");
 
-        if (serverHeader != null) {
-            String server = serverHeader.toLowerCase();
+        ProviderInfo providerInfo = providerCatalog.findByIdentifierContaining("HTTP_SERVER_HEADER", serverHeader);
 
-            if (server.contains("litespeed")) {
-                addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                        "LiteSpeed", ProviderCategory.WEB_SERVER,
-                        "HTTP Server Header: " + serverHeader, 0.95
-                ));
-            } else if (server.contains("nginx")) {
-                addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                        "Nginx", ProviderCategory.WEB_SERVER,
-                        "HTTP Server Header: " + serverHeader, 0.95
-                ));
-            } else if (server.contains("apache")) {
-                addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                        "Apache", ProviderCategory.WEB_SERVER,
-                        "HTTP Server Header: " + serverHeader, 0.95
-                ));
-            } else if (server.contains("microsoft-iis")) {
-                addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                        "Microsoft IIS", ProviderCategory.WEB_SERVER,
-                        "HTTP Server Header: " + serverHeader, 0.95
-                ));
-            }
+        if(providerInfo == null) {
+            return detectedProviders;
         }
+
+        String evidence = "HTTP header: " + serverHeader;
+
+        addProviderIfAbsent(detectedProviders, new DetectedProvider(providerInfo.name(), providerInfo.category(), evidence, providerInfo.confidence()));
 
         return detectedProviders;
     }

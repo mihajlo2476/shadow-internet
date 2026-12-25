@@ -2,7 +2,9 @@ package com.shadowinternet.shadowinternet.provider.detector;
 
 import com.shadowinternet.shadowinternet.http.HttpResult;
 import com.shadowinternet.shadowinternet.provider.DetectedProvider;
+import com.shadowinternet.shadowinternet.provider.ProviderCatalog;
 import com.shadowinternet.shadowinternet.provider.ProviderCategory;
+import com.shadowinternet.shadowinternet.provider.ProviderInfo;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -10,65 +12,64 @@ import java.util.List;
 
 @Component
 public class CdnDetector extends AbstractTechnologyDetector implements TechnologyDetector {
+    private final ProviderCatalog providerCatalog;
+
+    public CdnDetector(ProviderCatalog providerCatalog) {
+        this.providerCatalog = providerCatalog;
+    }
+
     @Override
     public List<DetectedProvider> detect(DetectionContext context) {
         List<DetectedProvider> detectedProviders = new ArrayList<>();
 
         HttpResult httpResult = context.getHttpResult();
 
-        String cfRayHeader = getHeader(httpResult, "CF-Ray");
-
-        if (cfRayHeader != null) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Cloudflare", ProviderCategory.CDN,
-                    "HTTP CF-Ray Header: " + cfRayHeader, 0.95
-            ));
+        if(httpResult == null) {
+            return detectedProviders;
         }
 
+        List<ProviderInfo> headerProviders = providerCatalog.findAllByIdentifierTypeAndCategory("HTTP_HEADER_NAME", ProviderCategory.CDN);
+
+        for(ProviderInfo providerInfo : headerProviders) {
+            String headerValue = getHeader(httpResult, providerInfo.identifier());
+            if(headerValue != null) {
+                addProviderIfAbsent(detectedProviders, new DetectedProvider(providerInfo.name(), providerInfo.category(),
+                        "HTTP " + providerInfo.identifier() + " Header: " + headerValue, providerInfo.confidence()
+                ));
+            }
+        }
+
+        List<ProviderInfo> viaProviders = providerCatalog.findAllByIdentifierTypeAndCategory("HTTP_VIA_HEADER", ProviderCategory.CDN);
         String viaHeader = getHeader(httpResult, "Via");
 
-        if (viaHeader != null && viaHeader.toLowerCase().contains("cloudfront")) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Amazon CloudFront", ProviderCategory.CDN,
-                    "HTTP Via Header: " + viaHeader, 0.95
-            ));
+        for(ProviderInfo providerInfo : viaProviders) {
+            if(viaHeader != null && viaHeader.toLowerCase().contains(providerInfo.identifier().toLowerCase())) {
+                addProviderIfAbsent(detectedProviders, new DetectedProvider(providerInfo.name(), providerInfo.category(),
+                        "HTTP " + providerInfo.identifier() + " ViaHeader: " + viaHeader, providerInfo.confidence()
+                ));
+            }
         }
 
-        String cloudFrontId = getHeader(httpResult, "X-Amz-Cf-Id");
+        List<ProviderInfo> serverProviders = providerCatalog.findAllByIdentifierTypeAndCategory("HTTP_SERVER_HEADER", ProviderCategory.CDN);
+        String serverHeader = getHeader(httpResult, "server");
 
-        if (cloudFrontId != null) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Amazon CloudFront", ProviderCategory.CDN,
-                    "HTTP X-Amz-Cf-Id Header: " + cloudFrontId, 0.99
-            ));
+        for(ProviderInfo providerInfo : serverProviders) {
+            if(serverHeader != null && serverHeader.toLowerCase().contains(providerInfo.identifier().toLowerCase())) {
+                addProviderIfAbsent(detectedProviders, new DetectedProvider(providerInfo.name(), providerInfo.category(),
+                        "HTTP " + providerInfo.identifier() + " ServerHeader: " + serverHeader, providerInfo.confidence()
+                ));
+            }
         }
 
-        String servedByHeader = getHeader(httpResult, "X-Served-By");
-        String timerHeader = getHeader(httpResult, "X-Timer");
+        List<ProviderInfo> servedProviders = providerCatalog.findAllByIdentifierTypeAndCategory("HTTP_SERVED_BY_HEADER", ProviderCategory.CDN);
+        String servedHeader = getHeader(httpResult, "X-Served-By");
 
-        if (servedByHeader != null && timerHeader != null) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Fastly", ProviderCategory.CDN,
-                    "HTTP X-Served-By: " + servedByHeader + ", X-Timer: " + timerHeader, 0.90
-            ));
-        }
-
-        String akamaiGrnHeader = getHeader(httpResult, "Akamai-GRN");
-
-        if (akamaiGrnHeader != null) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Akamai", ProviderCategory.CDN,
-                    "HTTP Akamai-GRN Header: " + akamaiGrnHeader, 0.95
-            ));
-        }
-
-        String serverHeader = getHeader(httpResult, "Server");
-
-        if (serverHeader != null && serverHeader.toLowerCase().contains("cloudflare")) {
-            addProviderIfAbsent(detectedProviders, new DetectedProvider(
-                    "Cloudflare", ProviderCategory.CDN,
-                    "HTTP Server Header: " + serverHeader, 0.95
-            ));
+        for(ProviderInfo providerInfo : servedProviders) {
+            if(servedHeader != null && servedHeader.toLowerCase().contains(providerInfo.identifier().toLowerCase())) {
+                addProviderIfAbsent(detectedProviders, new DetectedProvider(providerInfo.name(), providerInfo.category(),
+                        "HTTP X-Served-By Header: " + servedHeader, providerInfo.confidence()
+                ));
+            }
         }
 
         return detectedProviders;

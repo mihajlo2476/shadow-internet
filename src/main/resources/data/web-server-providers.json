@@ -1,0 +1,18 @@
+
+[
+  {"name": "Nginx", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "nginx", "confidence": 0.95},
+  {"name": "Apache", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "apache/", "confidence": 0.95},
+  {"name": "LiteSpeed", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "litespeed", "confidence": 0.95},
+  {"name": "Microsoft IIS", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "microsoft-iis", "confidence": 0.95},
+  {"name": "Caddy", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "caddy", "confidence": 0.95},
+  {"name": "OpenResty", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "openresty", "confidence": 0.95},
+  {"name": "Apache Tomcat", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "apache-coyote", "confidence": 0.95},
+  {"name": "Apache Tomcat", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "tomcat", "confidence": 0.95},
+  {"name": "Jetty", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "jetty", "confidence": 0.95},
+  {"name": "Kestrel", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "kestrel", "confidence": 0.95},
+  {"name": "Envoy", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "envoy", "confidence": 0.95},
+  {"name": "HAProxy", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "haproxy", "confidence": 0.95},
+  {"name": "Traefik", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "traefik", "confidence": 0.95},
+  {"name": "Tengine", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "tengine", "confidence": 0.95},
+  {"name": "Cherokee", "category": "WEB_SERVER", "identifierType": "HTTP_SERVER_HEADER", "identifier": "cherokee", "confidence": 0.95}
+]

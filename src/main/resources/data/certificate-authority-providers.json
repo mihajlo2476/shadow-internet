@@ -1,0 +1,16 @@
+[
+  {"name": "Let's Encrypt", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Let's Encrypt", "confidence": 0.99},
+  {"name": "DigiCert", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "DigiCert", "confidence": 0.99},
+  {"name": "Sectigo", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Sectigo", "confidence": 0.99},
+  {"name": "GlobalSign", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "GlobalSign", "confidence": 0.99},
+  {"name": "Google Trust Services", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Google Trust Services", "confidence": 0.99},
+  {"name": "Amazon Trust Services", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Amazon", "confidence": 0.95},
+  {"name": "Entrust", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Entrust", "confidence": 0.99},
+  {"name": "GoDaddy", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Go Daddy", "confidence": 0.99},
+  {"name": "SSL.com", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "SSL.com", "confidence": 0.99},
+  {"name": "Certum", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Certum", "confidence": 0.99},
+  {"name": "SwissSign", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "SwissSign", "confidence": 0.99},
+  {"name": "HARICA", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "HARICA", "confidence": 0.99},
+  {"name": "Buypass", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "Buypass", "confidence": 0.99},
+  {"name": "IdenTrust", "category": "CERTIFICATE_AUTHORITY", "identifierType": "TLS_ISSUER", "identifier": "IdenTrust", "confidence": 0.99}
+]
